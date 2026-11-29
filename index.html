@@ -101,7 +101,7 @@ svg text{fill:var(--mut);font-size:10px}@media (max-width:640px){svg text{font-s
 <div class="tools">
 <button class="t main" id="bFill">✨ Combler les manques</button>
 <button class="t" id="bCut">✂️ Retirer le surplus</button>
-<button class="t" id="bCsv">⬇️ Excel (CSV)</button>
+<button class="t" id="bCsv">⬇️ Excel</button>
 <button class="t" id="bCopy">📋 Copier la semaine</button>
 <button class="t" id="bReset">↺ Repartir de la semaine d'avant</button>
 </div>
@@ -118,7 +118,7 @@ svg text{fill:var(--mut);font-size:10px}@media (max-width:640px){svg text{font-s
 <div class="card"><h2>Points à vérifier</h2><ul class="alerts" id="alerts"></ul></div>
 <div class="card"><h2>Shifts du jour <span class="leg">Toucher un shift pour régler l'heure · glisser pour déplacer · toucher une ligne vide pour ajouter</span></h2>
 <div class="gantt"><div class="grid" id="grid"></div></div></div>
-<div class="note" style="text-align:center;margin-top:14px">Tes changements sont enregistrés sur ce téléphone, semaine par semaine.<br>Quand la semaine est prête : « Excel (CSV) » et envoie-le à Claude pour la mettre sur le site.</div>
+<div class="note" style="text-align:center;margin-top:14px">Tes changements sont enregistrés sur ce téléphone, semaine par semaine.<br>Quand la semaine est prête : « Excel » et envoie-le à Claude pour la mettre sur le site.</div>
 </div>
 <div class="ed" id="ed"><h3 id="edT"></h3>
 <div class="r2"><b>Début</b><div class="st"><button data-k="0" data-d="-15">−</button><span id="edS"></span><button data-k="0" data-d="15">+</button></div></div>
@@ -269,7 +269,67 @@ document.getElementById("bCut").onclick=function(){ var cut=0;
   save(); render(); toast(cut ? "Surplus réduit de "+String(cut/4).replace(".",",")+" h" : "Pas de surplus net à retirer"); };
 function csv(){ var L=["Nom;"+DN.map(function(n,i){ var d=dt(dIso(i)); return n+" "+d.getUTCDate()+" début;"+n+" "+d.getUTCDate()+" fin"; }).join(";")];
   P.forEach(function(p){ L.push(p.n+";"+p.s.map(function(s){ return s ? hm(s[0])+";"+hm(s[1]) : "OFF;OFF"; }).join(";")); }); return L.join("\r\n"); }
-document.getElementById("bCsv").onclick=function(){ try { var b=new Blob(["﻿"+csv()],{type:"text/csv;charset=utf-8"}), a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="Planning_"+wk+".csv"; document.body.appendChild(a); a.click(); a.remove(); toast("Fichier téléchargé"); } catch(e){ toast("Téléchargement impossible ici"); } };
+/* ---------- export Excel au format du planning (fichier .xlsx fait dans le navigateur) ---------- */
+var CRC_T = (function(){ var t=[]; for (var n=0;n<256;n++){ var c=n; for (var k=0;k<8;k++) c = c&1 ? 0xEDB88320^(c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
+function crc32(u){ var c=0xFFFFFFFF; for (var i=0;i<u.length;i++) c = CRC_T[(c^u[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+function zipStore(files){ // files: [{name, data:Uint8Array}] -> Uint8Array (zip sans compression)
+  var enc=new TextEncoder(), parts=[], central=[], off=0;
+  function u16(v){ return [v&255,(v>>>8)&255]; } function u32(v){ return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255]; }
+  files.forEach(function(f){ var nm=enc.encode(f.name), crc=crc32(f.data), sz=f.data.length;
+    var lh=[].concat(u32(0x04034b50),u16(20),u16(0),u16(0),u16(0),u16(0x21),u32(crc),u32(sz),u32(sz),u16(nm.length),u16(0));
+    parts.push(new Uint8Array(lh), nm, f.data);
+    central.push(new Uint8Array([].concat(u32(0x02014b50),u16(20),u16(20),u16(0),u16(0),u16(0),u16(0x21),u32(crc),u32(sz),u32(sz),u16(nm.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off))), nm);
+    off += lh.length+nm.length+sz; });
+  var csz=central.reduce(function(a,b){return a+b.length;},0);
+  var end=new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(csz),u32(off),u16(0)));
+  var all=parts.concat(central,[end]), len=all.reduce(function(a,b){return a+b.length;},0), out=new Uint8Array(len), p=0;
+  all.forEach(function(a){ out.set(a,p); p+=a.length; }); return out; }
+function xesc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function colL(n){ var s=""; n++; while(n){ var m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26); } return s; }
+function buildXlsx(){
+  var dd=function(d){ return String(d.getUTCDate()).padStart(2,"0")+"/"+String(d.getUTCMonth()+1).padStart(2,"0")+"/"+d.getUTCFullYear(); };
+  var now=new Date(), p2=function(v){ return String(v).padStart(2,"0"); };
+  var title="Khouribga (50400035)                             Weekly Availability from "+dd(dt(wk))+" to "+dd(dt(addDays(wk,6)))+"                                     Date :"+p2(now.getDate())+"/"+p2(now.getMonth()+1)+"/"+now.getFullYear()+"\nTime :"+p2(now.getHours())+":"+p2(now.getMinutes());
+  var EN=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+  var rows=[], merges=["A1:R1"], C=function(c,r){ return colL(c)+r; };
+  var s=function(c,r,txt,st){ return '<c r="'+C(c,r)+'" t="inlineStr" s="'+st+'"><is><t xml:space="preserve">'+xesc(txt)+'</t></is></c>'; };
+  var n=function(c,r,v,st){ return '<c r="'+C(c,r)+'" s="'+st+'"><v>'+v+'</v></c>'; };
+  var e=function(c,r,st){ return '<c r="'+C(c,r)+'" s="'+st+'"/>'; };
+  var H=' ht="64.9" customHeight="1"';
+  rows.push('<row r="1"'+H+'>'+s(0,1,title,1)+'</row>');
+  var r2=e(0,2,2)+s(1,2,"Name",2); for (var i=0;i<7;i++){ r2+=s(2+2*i,2,EN[i],2)+e(3+2*i,2,2); merges.push(C(2+2*i,2)+":"+C(3+2*i,2)); } r2+=s(16,2,"Rem",2);
+  rows.push('<row r="2"'+H+'>'+r2+'</row>');
+  P.forEach(function(p,k){ var r=k+3, x=n(0,r,k+1,3)+s(1,r,p.n,4);
+    for (var i=0;i<7;i++){ var sh=p.s[i];
+      if (sh) x+=n(2+2*i,r,String((sh[0]%1440)/1440),5)+n(3+2*i,r,String((sh[1]%1440)/1440),5);
+      else { x+=s(2+2*i,r,"OFF",6)+e(3+2*i,r,6); merges.push(C(2+2*i,r)+":"+C(3+2*i,r)); } }
+    x+=e(16,r,7); rows.push('<row r="'+r+'"'+H+'>'+x+'</row>'); });
+  var cols='<cols><col min="1" max="1" width="9" customWidth="1"/><col min="2" max="2" width="35.6640625" customWidth="1"/><col min="3" max="17" width="16.83203125" customWidth="1"/><col min="18" max="18" width="4" customWidth="1"/></cols>';
+  var sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><selection activeCell="A1" sqref="A1"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="64.9" customHeight="1"/>'+cols+'<sheetData>'+rows.join("")+'</sheetData><mergeCells count="'+merges.length+'">'+merges.map(function(m){ return '<mergeCell ref="'+m+'"/>'; }).join("")+'</mergeCells><pageMargins left="0.25" right="0.25" top="0.25" bottom="0.25" header="0" footer="0"/><pageSetup orientation="portrait" fitToWidth="1" fitToHeight="1"/></worksheet>';
+  var B='<border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/><diagonal/></border>';
+  var styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="h:mm"/></numFmts>'
+   +'<fonts count="4"><font><sz val="10"/><name val="Times New Roman"/></font><font><b/><sz val="24"/><color rgb="FF000000"/><name val="Times New Roman"/></font><font><b/><sz val="24"/><color rgb="FF000000"/><name val="Arial"/></font><font><b/><sz val="24"/><color rgb="FFFFFFFF"/><name val="Times New Roman"/></font></fonts>'
+   +'<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF000000"/><bgColor indexed="64"/></patternFill></fill></fills>'
+   +'<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>'+B+'</borders>'
+   +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="8">'
+   +'<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+   +'<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="right" vertical="center" wrapText="1"/></xf>'
+   +'<xf numFmtId="0" fontId="1" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+   +'<xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+   +'<xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>'
+   +'<xf numFmtId="164" fontId="2" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>'
+   +'<xf numFmtId="0" fontId="3" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+   +'<xf numFmtId="0" fontId="1" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>'
+   +'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  var enc=new TextEncoder(), F=function(nm,txt){ return {name:nm, data:enc.encode(txt)}; };
+  return zipStore([
+    F("[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'),
+    F("_rels/.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'),
+    F("xl/workbook.xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Table 1" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Area" localSheetId="0">\'Table 1\'!$A$1:$R$'+(P.length+2)+'</definedName></definedNames></workbook>'),
+    F("xl/_rels/workbook.xml.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'),
+    F("xl/worksheets/sheet1.xml",sheet), F("xl/styles.xml",styles) ]);
+}
+document.getElementById("bCsv").onclick=function(){ try { var b=new Blob([buildXlsx()],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}), a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="Planning_Khouribga_"+wk+".xlsx"; document.body.appendChild(a); a.click(); a.remove(); toast("Fichier Excel téléchargé"); } catch(e){ toast("Téléchargement impossible ici"); } };
 document.getElementById("bCopy").onclick=function(){ var L=["Planning semaine du "+wkLabel(wk)];
   for (var i=0;i<7;i++){ L.push(""); L.push(DN[i]+" "+dt(dIso(i)).getUTCDate()+" — MO "+f2(mo(i))+" %"); P.filter(function(p){return p.s[i];}).sort(function(a,b){return a.s[i][0]-b.s[i][0];}).forEach(function(p){ L.push("  "+p.d+" : "+hm(p.s[i][0])+" – "+hm(p.s[i][1])); }); }
   var txt=L.join("\n"); try { navigator.clipboard.writeText(txt).then(function(){ toast("Semaine copiée"); }, function(){ toast("Copie impossible ici"); }); } catch(e){ toast("Copie impossible ici"); } };
