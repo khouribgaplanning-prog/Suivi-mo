@@ -89,6 +89,7 @@ svg text{fill:var(--mut);font-size:10px}@media (max-width:640px){svg text{font-s
 .real .rout div{background:var(--bg);border-radius:10px;padding:8px 10px}.real .rout small{display:block;color:var(--mut);font-size:11px}.real .rout b{font-size:17px}
 .real .rout .wide{grid-column:1/-1}
 .day .rl{display:block;font-size:10px;margin-top:3px;font-weight:700}
+.cgl{position:absolute;left:0;right:0;top:8px;bottom:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--mut);background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--acc) 18%,transparent) 0 8px,transparent 8px 16px);border-radius:7px;pointer-events:none}
 </style>
 </head>
 <body>
@@ -124,7 +125,7 @@ svg text{fill:var(--mut);font-size:10px}@media (max-width:640px){svg text{font-s
 <div class="r2"><b>Début</b><div class="st"><button data-k="0" data-d="-15">−</button><span id="edS"></span><button data-k="0" data-d="15">+</button></div></div>
 <div class="r2"><b>Fin</b><div class="st"><button data-k="1" data-d="-15">−</button><span id="edE"></span><button data-k="1" data-d="15">+</button></div></div>
 <div class="dur" id="edDur"></div>
-<div class="r2"><button class="t main" id="edOk">Valider</button><button class="t" id="edDel">Mettre OFF</button><button class="t" id="edX">Fermer</button></div></div>
+<div class="r2"><button class="t main" id="edOk">Valider</button><button class="t" id="edDel">OFF</button><button class="t" id="edCg">🌴 Congé</button><button class="t" id="edX">Fermer</button></div></div>
 <div class="toast" id="toast"></div>
 <script>
 var D = {"base":{"start":"2026-11-30","people":[{"n":"IBTISSAM HAYTOUMI","d":"Ibtissam Haytoumi","s":[[600,960],[600,960],[600,960],[600,960],[600,960],null,null]},{"n":"ZINEB MIRINIOUI","d":"Zineb Mirinioui","s":[[720,1110],null,null,[795,1140],null,[720,1110],[720,1110]]},{"n":"ELOUATASSI MARIAM","d":"Elouatassi Mariam","s":[null,null,[720,1110],[720,1110],[720,1110],[600,960],[600,960]]},{"n":"RABAB LAMSID","d":"Rabab Lamsid","s":[[660,1020],null,[660,1020],null,[660,1020],[660,1020],null]},{"n":"OUMAIMA CHAMA","d":"Oumaima Chama","s":[[570,900],[570,900],null,[570,930],[570,930],[570,930],null]},{"n":"IKRAM ELGUENBOURI","d":"Ikram Elguenbouri","s":[null,[720,1080],[720,1110],null,[750,1110],null,[750,1110]]},{"n":"OUMAIMA ECHLAIH","d":"Oumaima Echlaih","s":[[720,1110],null,[570,900],[720,1110],null,[720,1110],[570,930]]},{"n":"AMINA","d":"Amina","s":[null,[780,1110],[750,1080],null,null,[840,1140],[960,1200]]},{"n":"CHAMSS DOHA","d":"Chamss Doha","s":[null,[780,1110],[810,1110],null,null,[960,1320],[960,1320]]},{"n":"SOUKAINA FALEH","d":"Soukaina Faleh","s":[null,null,null,[750,1110],[810,1140],[840,1140],[780,1140]]},{"n":"KHANANI SOUFIANE","d":"Khanani Soufiane","s":[null,[1080,1380],null,[1080,1560],[1080,1560],[1080,1380],[1080,1560]]},{"n":"KARIM BAHRANE","d":"Karim Bahrane","s":[null,null,[1140,1560],[1140,1560],[1140,1440],[1140,1560],[1140,1440]]},{"n":"ISMAIL EL MOHI","d":"Ismail El Mohi","s":[null,null,[1080,1560],[1080,1560],[1080,1560],[1080,1560],[1080,1560]]},{"n":"HAMZA MBARKI","d":"Hamza Mbarki","s":[[1170,1320],[1170,1320],[1170,1320],null,null,null,null]},{"n":"MOUJAHID MARWANE","d":"Moujahid Marwane","s":[[1155,1560],[1140,1560],[1140,1560],[1140,1560],null,[1140,1560],null]},{"n":"MIZOURI HAMAZA","d":"Mizouri Hamaza","s":[[1140,1560],[1140,1560],[1140,1560],[1140,1560],null,[1140,1560],null]},{"n":"ABDERRAHMANE AHAJEM","d":"Abderrahmane Ahajem","s":[[1110,1560],[1110,1560],[1140,1440],null,[1140,1440],[1140,1440],[1140,1440]]},{"n":"ELOUALIDI ABDERRAHMAN","d":"Eloualidi Abderrahman","s":[[1140,1560],[1140,1560],null,null,[1140,1560],[1080,1560],[1140,1560]]},{"n":"ELFADILI AZIZ","d":"Elfadili Aziz","s":[[1140,1560],null,[1125,1560],[1125,1425],[960,1320],[1080,1440],[1080,1560]]},{"n":"YAHYA YADOUBI","d":"Yahya Yadoubi","s":[null,null,null,[1170,1425],[1170,1560],[1170,1425],[1170,1425]]},{"n":"EL KAMILI SAAD","d":"El Kamili Saad","s":[[1110,1380],null,[1110,1425],[1110,1425],[1110,1425],null,[1110,1425]]},{"n":"JADID ABDELKRIM","d":"Jadid Abdelkrim","s":[null,[1110,1560],null,[1110,1410],[1110,1560],[1110,1560],[1110,1560]]},{"n":"ANAS ETTSOULI","d":"Anas Ettsouli","s":[[1140,1440],[960,1260],[1140,1440],null,[1110,1425],null,[1140,1425]]},{"n":"OTHMAN","d":"Othman","s":[[1155,1440],null,null,null,[1155,1440],[1155,1440],[1155,1440]]},{"n":"SOUHAIL FATHI","d":"Souhail Fathi","s":[null,[1170,1440],[1170,1440],[1170,1440],null,[1170,1440],null]}]},"fc":{"2026-11-01":[44194,35075],"2026-11-02":[32690,25945],"2026-11-03":[33727,26767],"2026-11-04":[38416,30489],"2026-11-05":[38023,30177],"2026-11-06":[46396,36822],"2026-11-07":[48080,38159],"2026-11-08":[34598,27459],"2026-11-09":[31637,25109],"2026-11-10":[31878,25300],"2026-11-11":[34148,27102],"2026-11-12":[24885,19750],"2026-11-13":[32428,25736],"2026-11-14":[48589,38562],"2026-11-15":[35139,27888],"2026-11-16":[29564,23464],"2026-11-17":[31628,25101],"2026-11-18":[29940,23762],"2026-11-19":[27475,21806],"2026-11-20":[28881,22922],"2026-11-21":[42570,33786],"2026-11-22":[36070,28627],"2026-11-23":[27949,22182],"2026-11-24":[25706,20402],"2026-11-25":[31328,24863],"2026-11-26":[31093,24677],"2026-11-27":[38001,30160],"2026-11-28":[48917,38823],"2026-11-29":[39026,30973],"2026-11-30":[33969,26960],"2026-12-01":[29450,24952],"2026-12-02":[25960,20923],"2026-12-03":[29894,25334],"2026-12-04":[38650,32753],"2026-12-05":[44653,37841],"2026-12-06":[37734,31978],"2026-12-07":[37100,31441],"2026-12-08":[44905,38055],"2026-12-09":[27850,21905],"2026-12-10":[33290,28211],"2026-12-11":[36730,28500],"2026-12-12":[34630,33148],"2026-12-13":[39114,32918],"2026-12-14":[27460,22423],"2026-12-15":[25130,20445],"2026-12-16":[27890,23555],"2026-12-17":[33560,27589],"2026-12-18":[36890,32020],"2026-12-19":[40370,34194],"2026-12-20":[37623,31883],"2026-12-21":[27780,21754],"2026-12-22":[36850,31148],"2026-12-23":[37100,30593],"2026-12-24":[34540,29162],"2026-12-25":[40237,34099],"2026-12-26":[42750,36150],"2026-12-27":[39690,33613],"2026-12-28":[41437,34269],"2026-12-29":[42620,36109],"2026-12-30":[50450,43639],"2026-12-31":[51904,42206]},"avg":[33600,33373,38807,37118,42264,52634,41445],"salesH":[[182,381,2088,2447,2104,1728,1978,2378,2960,3193,4058,3989,2894,2145,976,99],[63,839,2558,2154,1636,1504,1239,1973,3896,3538,3938,3811,3119,1993,902,210],[102,464,2996,2815,2843,2349,2163,2664,3851,4711,4219,4012,2865,1661,925,169],[24,623,3005,2355,1755,1955,1740,2575,3875,4360,4720,3874,2873,2378,947,59],[13,673,2639,2075,2059,1586,2331,2621,4431,5180,5434,5501,3741,2529,1270,180],[5,750,1827,2537,2801,2814,2374,3701,6878,7432,6682,6026,4335,2963,1068,441],[31,225,1634,2553,3102,3094,2985,2856,4711,5466,3858,4161,3708,2450,1085,269]],"base0":{"start":"2026-11-23","people":[{"n":"IBTISSAM HAYTOUMI","s":[[600,1020],[600,1020],[600,1020],[600,1020],[600,1020],null,null]},{"n":"ZINEB MIRINIOUI","s":[[720,1110],null,null,[795,1140],null,[720,1110],[720,1110]]},{"n":"ELOUATASSI MARIAM","s":[null,null,null,[720,1110],[720,1110],[600,1020],[600,1020]]},{"n":"RABAB LAMSID","s":[[690,1080],[690,1080],[690,1080],null,[690,1080],[690,1080],null]},{"n":"OUMAIMA CHAMA","s":[[570,930],[570,930],null,[570,930],[570,930],[570,930],null]},{"n":"IKRAM ELGUENBOURI","s":[null,[720,1080],[570,960],null,[750,1110],null,[570,960]]},{"n":"OUMAIMA ECHLAIH","s":[[720,1110],null,[720,1110],[720,1110],null,[720,1110],[750,1110]]},{"n":"AMINA","s":[null,[750,1110],[750,1140],null,null,[840,1200],[960,1200]]},{"n":"CHAMSS DOHA","s":[null,[840,1140],[810,1140],null,null,[960,1320],[840,1140]]},{"n":"SOUKAINA FALEH","s":[null,null,null,[750,1140],[810,1140],[780,1290],[780,1140]]},{"n":"KHANANI SOUFIANE","s":[[1080,1560],[1080,1380],null,[1080,1560],[1080,1560],[1080,1380],[1080,1380]]},{"n":"KARIM BAHRANE","s":[null,null,null,null,null,null,null]},{"n":"ISMAIL EL MOHI","s":[null,[1110,1560],[1110,1560],[1110,1560],[1110,1560],[1110,1560],[1110,1560]]},{"n":"HAMZA MBARKI","s":[[1170,1380],null,[1170,1380],null,null,[1170,1380],[1170,1380]]},{"n":"MOUJAHID MARWANE","s":[[1140,1560],[1140,1440],[1140,1560],[1140,1560],null,[1140,1560],null]},{"n":"MIZOURI HAMAZA","s":[[1140,1440],[1140,1560],[1140,1560],null,null,[1140,1560],[1140,1560]]},{"n":"ABDERRAHMANE AHAJEM","s":[[1110,1560],null,[1140,1560],[1140,1500],[1140,1500],[1140,1500],null]},{"n":"ELOUALIDI ABDERRAHMAN","s":[[1140,1560],[1140,1560],null,null,[1140,1560],[1080,1560],[1140,1560]]},{"n":"ELFADILI AZIZ","s":[[1125,1410],null,[1125,1560],[1125,1560],[960,1440],[1110,1440],[1080,1560]]},{"n":"YAHYA YADOUBI","s":[null,[1170,1440],null,[1170,1440],[1170,1560],[1170,1440],null]},{"n":"EL KAMILI SAAD","s":[[1110,1425],null,[1110,1425],[1140,1425],[1140,1425],null,[1140,1425]]},{"n":"JADID ABDELKRIM","s":[null,[1110,1560],null,[1110,1440],[1110,1560],[1110,1560],[1110,1560]]},{"n":"ANAS ETTSOULI","s":[null,[960,1320],[1140,1440],[1140,1440],[1110,1425],null,[1140,1320]]},{"n":"OTHMAN","s":[[1155,1455],null,[1155,1455],null,[1155,1455],[1155,1455],[1155,1455]]},{"n":"SOUHAIL FATHI","s":[null,[1155,1455],[1155,1455],[1155,1455],null,[1155,1455],null]}]}};
@@ -217,6 +218,7 @@ function render(){
   var order=P.map(function(p,ix){return ix;}).sort(function(a,b){ var sa=P[a].s[day], sb=P[b].s[day]; if(!sa&&!sb) return 0; if(!sa) return 1; if(!sb) return -1; return sa[0]-sb[0]; });
   order.forEach(function(ix){ var p=P[ix], sh=p.s[day];
     gh+='<div class="row"><div class="nm" title="'+esc(p.d)+'">'+esc(p.d)+'<small'+(wbad[p.n]?' class="o"':'')+'>'+weekH(p).toFixed(0)+'h · '+p.s.filter(Boolean).length+'j'+(wbad[p.n]?' ⚠':'')+'</small></div><div class="tl" data-p="'+ix+'">';
+    if (!sh && isCg(p,day)) gh+='<div class="cgl">🌴 CONGÉ</div>';
     if (sh){ gh+='<div class="sh'+(sh[1]>=T1?' cl':'')+(bad[p.n]?' err':'')+'" data-p="'+ix+'" style="left:'+((sh[0]-T0)/SPAN*100)+'%;width:'+((sh[1]-sh[0])/SPAN*100)+'%"><span class="hl"></span>'+lab(sh)+'<span class="hr"></span></div>'; }
     gh+='</div></div>'; });
   document.getElementById("grid").innerHTML=gh;
@@ -233,7 +235,7 @@ document.getElementById("days").onclick=function(e){ var b=e.target.closest(".da
 var drag=null;
 document.getElementById("grid").addEventListener("click", function(e){ if (e.target.closest(".sh")) return; var tl=e.target.closest(".tl"); if(!tl||!tl.dataset.p) return;
   var ix=+tl.dataset.p; if (P[ix].s[day]) return; var r=tl.getBoundingClientRect(), t=Math.round((T0+(e.clientX-r.left)/r.width*SPAN)/30)*30; t=Math.min(Math.max(t,T0),T1-240);
-  P[ix].s[day]=[t,Math.min(t+R.fillMin*60,T1)]; save(); render(); toast("Shift ajouté pour "+P[ix].d+" — touche-le pour régler"); });
+  openEd(ix, [t, Math.min(t+R.fillMin*60, T1)]); });
 document.getElementById("grid").addEventListener("pointerdown", function(e){ var bar=e.target.closest(".sh"); if(!bar) return; if (e.pointerType!=="mouse"){ var x0=e.clientX,y0=e.clientY; var up=function(ev){ document.removeEventListener("pointerup",up); if (Math.abs(ev.clientX-x0)<8 && Math.abs(ev.clientY-y0)<8) openEd(+bar.dataset.p); }; document.addEventListener("pointerup",up); return; } var tl=bar.parentNode, ix=+bar.dataset.p, r=tl.getBoundingClientRect();
   drag={ix:ix,mode:e.target.classList.contains("hl")?"l":e.target.classList.contains("hr")?"r":"m",x:e.clientX,w:r.width,o:P[ix].s[day].slice(),moved:false}; bar.setPointerCapture(e.pointerId); });
 document.addEventListener("pointermove", function(e){ if(!drag) return; if (Math.abs(e.clientX-drag.x)>6) drag.moved=true; if(!drag.moved) return;
@@ -245,13 +247,16 @@ document.addEventListener("pointerup", function(){ if(!drag) return; var d=drag;
 var edIx=null, edV=null;
 function edShow(){ document.getElementById("edS").textContent=hm(edV[0]); document.getElementById("edE").textContent=hm(edV[1]); var d=(edV[1]-edV[0])/60;
   document.getElementById("edDur").innerHTML='Durée '+String(+d.toFixed(2)).replace(".",",")+' h'+(d<R.dMin?' · <span class="r">moins de '+R.dMin+' h</span>':d>R.dMax?' · <span class="r">plus de '+R.dMax+' h</span>':'')+(edV[1]>=T1?' · closeur':''); }
-function openEd(ix){ edIx=ix; edV=P[ix].s[day].slice(); document.getElementById("edT").textContent=P[ix].d+" · "+DN[day]+" "+dt(dIso(day)).getUTCDate(); edShow(); document.getElementById("ed").classList.add("on"); }
+function isCg(p,i){ return !!(p.cg && p.cg[i]); }
+function setCg(p,i,v){ if (!p.cg) p.cg=[0,0,0,0,0,0,0]; p.cg[i]=v?1:0; }
+function openEd(ix, nw){ edIx=ix; edV=nw ? nw : P[ix].s[day].slice(); document.getElementById("edOk").textContent = nw ? "Ajouter le shift" : "Valider"; document.getElementById("edT").textContent=P[ix].d+" · "+DN[day]+" "+dt(dIso(day)).getUTCDate(); edShow(); document.getElementById("ed").classList.add("on"); }
 document.getElementById("ed").addEventListener("click", function(e){ var b=e.target.closest(".st button"); if(!b) return; var k=+b.dataset.k, v=Math.min(Math.max(edV[k]+ +b.dataset.d,T0),T1);
   if (k===0 && v>edV[1]-60) return; if (k===1 && v<edV[0]+60) return; edV[k]=v; edShow(); });
 function edClose(){ document.getElementById("ed").classList.remove("on"); }
 document.getElementById("edX").onclick=edClose;
-document.getElementById("edOk").onclick=function(){ P[edIx].s[day]=edV.slice(); save(); edClose(); render(); };
-document.getElementById("edDel").onclick=function(){ P[edIx].s[day]=null; save(); edClose(); render(); toast(P[edIx].d+" : OFF"); };
+document.getElementById("edOk").onclick=function(){ P[edIx].s[day]=edV.slice(); setCg(P[edIx],day,0); save(); edClose(); render(); };
+document.getElementById("edDel").onclick=function(){ P[edIx].s[day]=null; setCg(P[edIx],day,0); save(); edClose(); render(); toast(P[edIx].d+" : OFF"); };
+document.getElementById("edCg").onclick=function(){ P[edIx].s[day]=null; setCg(P[edIx],day,1); save(); edClose(); render(); toast(P[edIx].d+" : congé"); };
 document.getElementById("bReset").onclick=function(){ if (!confirmReset()) return; try{ localStorage.removeItem(dkey(wk)); }catch(e){} load(); render(); toast("Semaine repartie de la semaine d'avant"); };
 var resetArm=0; function confirmReset(){ if (Date.now()-resetArm<4000) return true; resetArm=Date.now(); toast("Touche encore pour confirmer (tout le travail de la semaine sera effacé)"); return false; }
 document.getElementById("bFill").onclick=function(){ var added=0;
@@ -260,7 +265,7 @@ document.getElementById("bFill").onclick=function(){ var added=0;
     else { var best=null,cur=null; for (var h=10;h<24;h++){ if (N[h]>=2 && Pr[h] < N[h]*0.75){ if(!cur) cur=[h,h]; cur[1]=h; } else if(cur){ if(!best||cur[1]-cur[0]>best[1]-best[0]) best=cur; cur=null; } }
       if (cur && (!best||cur[1]-cur[0]>best[1]-best[0])) best=cur; if (!best) break;
       var a=best[0]*60, b=(best[1]+1)*60; if (b-a<R.fillMin*60){ var mid=(a+b)/2; a=mid-R.fillMin*30; b=mid+R.fillMin*30; } if (b-a>R.dMax*60) b=a+R.dMax*60; if (a<T0){ b+=T0-a; a=T0; } if (b>T1){ a-=b-T1; b=T1; } win=[Math.round(a/15)*15, Math.round(b/15)*15]; }
-    var cand=P.map(function(p,ix){return ix;}).filter(function(ix){ var p=P[ix]; if (p.s[day]) return false; p.s[day]=win; var rb=restBefore(p,day), nx=day<6?p.s[day+1]:null, ra=nx?(nx[0]+1440-win[1])/60:99; var ok=streakAt(p,day)<=R.consMax && weekH(p)+R.fillMin<=R.wMax && (rb==null||rb>=R.restMin) && ra>=R.restMin; p.s[day]=null; return ok; }).sort(function(x,y){ return weekH(P[x])-weekH(P[y]); });
+    var cand=P.map(function(p,ix){return ix;}).filter(function(ix){ var p=P[ix]; if (p.s[day] || isCg(p,day)) return false; p.s[day]=win; var rb=restBefore(p,day), nx=day<6?p.s[day+1]:null, ra=nx?(nx[0]+1440-win[1])/60:99; var ok=streakAt(p,day)<=R.consMax && weekH(p)+R.fillMin<=R.wMax && (rb==null||rb>=R.restMin) && ra>=R.restMin; p.s[day]=null; return ok; }).sort(function(x,y){ return weekH(P[x])-weekH(P[y]); });
     if (!cand.length) break; P[cand[0]].s[day]=win.slice(); added++; }
   save(); render(); toast(added ? added+" shift(s) proposé(s) — à vérifier" : "Rien à combler (ou personne de libre)"); };
 document.getElementById("bCut").onclick=function(){ var cut=0;
@@ -293,47 +298,86 @@ function buildXlsx(){
   var now=new Date(), p2=function(v){ return String(v).padStart(2,"0"); };
   var title="Khouribga (50400035)                             Weekly Availability from "+dd(dt(wk))+" to "+dd(dt(addDays(wk,6)))+"                                     Date :"+p2(now.getDate())+"/"+p2(now.getMonth()+1)+"/"+now.getFullYear()+"\nTime :"+p2(now.getHours())+":"+p2(now.getMinutes());
   var EN=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
-  var rows=[], merges=["A1:R1"], C=function(c,r){ return colL(c)+r; };
+  var rows=[], merges=["A1:R1"], C=function(c,r){ return colL(c)+r; }, N=P.length, LAST=N+2;
   var s=function(c,r,txt,st){ return '<c r="'+C(c,r)+'" t="inlineStr" s="'+st+'"><is><t xml:space="preserve">'+xesc(txt)+'</t></is></c>'; };
   var n=function(c,r,v,st){ return '<c r="'+C(c,r)+'" s="'+st+'"><v>'+v+'</v></c>'; };
   var e=function(c,r,st){ return '<c r="'+C(c,r)+'" s="'+st+'"/>'; };
-  var H=' ht="64.9" customHeight="1"';
+  var f=function(c,r,fx,v,st){ var isS = typeof v === "string"; return '<c r="'+C(c,r)+'" s="'+st+'"'+(isS?' t="str"':'')+'><f>'+xesc(fx)+'</f><v>'+(isS?xesc(v):(isFinite(v)?v:0))+'</v></c>'; };
+  var H=' ht="64.9" customHeight="1"', HC=' ht="34" customHeight="1"';
+  var HW=22; // colonne W : heures par jour (W..AC), S = heures semaine
   rows.push('<row r="1"'+H+'>'+s(0,1,title,1)+'</row>');
   var r2=e(0,2,2)+s(1,2,"Name",2); for (var i=0;i<7;i++){ r2+=s(2+2*i,2,EN[i],2)+e(3+2*i,2,2); merges.push(C(2+2*i,2)+":"+C(3+2*i,2)); } r2+=s(16,2,"Rem",2);
+  r2+=s(18,2,"Heures\nsemaine",16)+s(19,2,"Jours",16); for (var i=0;i<7;i++) r2+=s(HW+i,2,DN[i]+" (h)",16);
   rows.push('<row r="2"'+H+'>'+r2+'</row>');
-  P.forEach(function(p,k){ var r=k+3, x=n(0,r,k+1,3)+s(1,r,p.n,4);
+  P.forEach(function(p,k){ var r=k+3, x=n(0,r,k+1,3)+s(1,r,p.n,4), cg=p.cg||[];
     for (var i=0;i<7;i++){ var sh=p.s[i];
       if (sh) x+=n(2+2*i,r,String((sh[0]%1440)/1440),5)+n(3+2*i,r,String((sh[1]%1440)/1440),5);
-      else { x+=s(2+2*i,r,"OFF",6)+e(3+2*i,r,6); merges.push(C(2+2*i,r)+":"+C(3+2*i,r)); } }
-    x+=e(16,r,7); rows.push('<row r="'+r+'"'+H+'>'+x+'</row>'); });
-  var cols='<cols><col min="1" max="1" width="9" customWidth="1"/><col min="2" max="2" width="35.6640625" customWidth="1"/><col min="3" max="17" width="16.83203125" customWidth="1"/><col min="18" max="18" width="4" customWidth="1"/></cols>';
-  var sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><selection activeCell="A1" sqref="A1"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="64.9" customHeight="1"/>'+cols+'<sheetData>'+rows.join("")+'</sheetData><mergeCells count="'+merges.length+'">'+merges.map(function(m){ return '<mergeCell ref="'+m+'"/>'; }).join("")+'</mergeCells><pageMargins left="0.25" right="0.25" top="0.25" bottom="0.25" header="0" footer="0"/><pageSetup orientation="portrait" fitToWidth="1" fitToHeight="1"/></worksheet>';
+      else { x+=s(2+2*i,r,cg[i]?"CONGE":"OFF",6)+e(3+2*i,r,6); merges.push(C(2+2*i,r)+":"+C(3+2*i,r)); } }
+    x+=e(16,r,7);
+    x+=f(18,r,"SUM("+C(HW,r)+":"+C(HW+6,r)+")",weekH(p),11)+f(19,r,"COUNTIF("+C(HW,r)+":"+C(HW+6,r)+",\">0\")",p.s.filter(Boolean).length,9);
+    for (var i=0;i<7;i++){ var a=C(2+2*i,r), b=C(3+2*i,r), sh=p.s[i]; x+=f(HW+i,r,"IF(AND(ISNUMBER("+a+"),ISNUMBER("+b+")),MOD("+b+"-"+a+",1)*24,0)", sh?(sh[1]-sh[0])/60:0, 17); }
+    rows.push('<row r="'+r+'"'+H+'>'+x+'</row>'); });
+  // ---- contrôles sous le planning (hors zone d'impression) ----
+  var r0=LAST+2, lab=["CA retenu (DH)","Heures planifiées","Budget heures (objectif MO)","MO estimée","Closeurs (fin 01:30–06:00)","À faire (heures)"];
+  rows.push('<row r="'+r0+'"'+HC+'>'+s(1,r0,"CONTRÔLES AUTOMATIQUES",8)+'</row>');
+  var OBJ="$T$"+(r0+1), RATE="$T$"+(r0+2), rr={};
+  lab.forEach(function(l,k){ rr[k]=r0+1+k; });
+  lab.forEach(function(l,k){ var r=rr[k], x=s(1,r,l,8);
+    for (var i=0;i<7;i++){ var c=2+2*i, a=C(c,r), hcol=colL(HW+i), caC=C(c,rr[0]), hC=C(c,rr[1]), bC=C(c,rr[2]);
+      merges.push(C(c,r)+":"+C(c+1,r)); var hrs=hoursDay(i), cav=ca(i), bud=cav*tgt/100/rate, cl=closers(i);
+      if (k===0) x+=n(c,r,Math.round(cav),13);
+      if (k===1) x+=f(c,r,"SUM("+hcol+"3:"+hcol+LAST+")",hrs,11);
+      if (k===2) x+=f(c,r,"IF(N("+caC+")>0,"+caC+"*"+OBJ+"/"+RATE+",0)",bud,11);
+      if (k===3) x+=f(c,r,"IF(N("+caC+")>0,"+hC+"*"+RATE+"/"+caC+",0)",cav?hrs*rate/cav:0,12);
+      if (k===4){ var dc=colL(c+1); x+=f(c,r,"SUMPRODUCT(ISNUMBER("+dc+"3:"+dc+LAST+")*("+dc+"3:"+dc+LAST+">=TIME(1,30,0))*("+dc+"3:"+dc+LAST+"<=TIME(6,0,0)))",cl,9); }
+      if (k===5){ var dh=hrs-bud; x+=f(c,r,"IF("+hC+">"+bC+",\"⚠ −\"&FIXED("+hC+"-"+bC+",1)&\" h\",\"✓ +\"&FIXED("+bC+"-"+hC+",1)&\" h\")",(dh>0?"⚠ −":"✓ +")+Math.abs(dh).toFixed(1).replace(".",",")+" h",9); }
+      x+=e(c+1,r,9); }
+    if (k===0) x+=s(18,r,"Objectif MO",8)+n(19,r,tgt/100,14);
+    if (k===1) x+=s(18,r,"Taux horaire (DH)",8)+n(19,r,rate,15);
+    if (k===3){ var tH=0,tC=0; for (var j=0;j<7;j++){ tH+=hoursDay(j); tC+=ca(j); } x+=s(18,r,"MO semaine",8)+f(19,r,"IF(SUM(C"+rr[0]+":P"+rr[0]+")>0,SUM(C"+rr[1]+":P"+rr[1]+")*"+RATE+"/SUM(C"+rr[0]+":P"+rr[0]+"),0)",tC?tH*rate/tC:0,12); }
+    if (k===2){ var tH2=0; for (var j=0;j<7;j++) tH2+=hoursDay(j); x+=s(18,r,"Heures semaine",8)+f(19,r,"SUM(C"+rr[1]+":P"+rr[1]+")",tH2,11); }
+    rows.push('<row r="'+r+'"'+HC+'>'+x+'</row>'); });
+  var cols='<cols><col min="1" max="1" width="9" customWidth="1"/><col min="2" max="2" width="35.6640625" customWidth="1"/><col min="3" max="17" width="16.83203125" customWidth="1"/><col min="18" max="18" width="4" customWidth="1"/><col min="19" max="19" width="24" customWidth="1"/><col min="20" max="20" width="13" customWidth="1"/><col min="21" max="22" width="3" customWidth="1"/><col min="23" max="29" width="9" customWidth="1"/></cols>';
+  var sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><selection activeCell="A1" sqref="A1"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="20"/>'+cols+'<sheetData>'+rows.join("")+'</sheetData><mergeCells count="'+merges.length+'">'+merges.map(function(m){ return '<mergeCell ref="'+m+'"/>'; }).join("")+'</mergeCells><pageMargins left="0.25" right="0.25" top="0.25" bottom="0.25" header="0" footer="0"/><pageSetup orientation="portrait" fitToWidth="1" fitToHeight="1"/></worksheet>';
   var B='<border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/><diagonal/></border>';
-  var styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="h:mm"/></numFmts>'
-   +'<fonts count="4"><font><sz val="10"/><name val="Times New Roman"/></font><font><b/><sz val="24"/><color rgb="FF000000"/><name val="Times New Roman"/></font><font><b/><sz val="24"/><color rgb="FF000000"/><name val="Arial"/></font><font><b/><sz val="24"/><color rgb="FFFFFFFF"/><name val="Times New Roman"/></font></fonts>'
-   +'<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF000000"/><bgColor indexed="64"/></patternFill></fill></fills>'
+  var X=function(nf,fo,fi,bo,al){ return '<xf numFmtId="'+nf+'" fontId="'+fo+'" fillId="'+fi+'" borderId="'+bo+'" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment '+al+'/></xf>'; };
+  var CEN='horizontal="center" vertical="center"', LEFT='horizontal="left" vertical="center"';
+  var styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="6"><numFmt numFmtId="164" formatCode="h:mm"/><numFmt numFmtId="165" formatCode="#,##0"/><numFmt numFmtId="166" formatCode="0.0"/><numFmt numFmtId="167" formatCode="0.00%"/><numFmt numFmtId="168" formatCode="0.0%"/><numFmt numFmtId="169" formatCode="0.00"/></numFmts>'
+   +'<fonts count="8"><font><sz val="10"/><name val="Times New Roman"/></font><font><b/><sz val="24"/><color rgb="FF000000"/><name val="Times New Roman"/></font><font><b/><sz val="24"/><color rgb="FF000000"/><name val="Arial"/></font><font><b/><sz val="24"/><color rgb="FFFFFFFF"/><name val="Times New Roman"/></font>'
+   +'<font><b/><sz val="14"/><color rgb="FF000000"/><name val="Arial"/></font><font><b/><sz val="16"/><color rgb="FF000000"/><name val="Arial"/></font><font><sz val="16"/><color rgb="FF0000FF"/><name val="Arial"/></font><font><b/><sz val="12"/><color rgb="FFFFFFFF"/><name val="Arial"/></font></fonts>'
+   +'<fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF000000"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFF2CC"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F1F1F"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF2F2F2"/><bgColor indexed="64"/></patternFill></fill></fills>'
    +'<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>'+B+'</borders>'
-   +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="8">'
+   +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="18">'
    +'<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
-   +'<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="right" vertical="center" wrapText="1"/></xf>'
-   +'<xf numFmtId="0" fontId="1" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
-   +'<xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
-   +'<xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>'
-   +'<xf numFmtId="164" fontId="2" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>'
-   +'<xf numFmtId="0" fontId="3" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
-   +'<xf numFmtId="0" fontId="1" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>'
+   +X(0,1,0,0,'horizontal="right" vertical="center" wrapText="1"')   // 1 titre
+   +X(0,1,0,1,CEN)                                                     // 2 en-tête
+   +X(0,2,0,1,CEN)                                                     // 3 numéro
+   +X(0,2,0,1,'horizontal="left" vertical="center" wrapText="1"')      // 4 nom
+   +X(164,2,0,1,LEFT)                                                  // 5 heure
+   +X(0,3,2,1,CEN)                                                     // 6 OFF / CONGE
+   +X(0,1,0,1,LEFT)                                                    // 7 Rem
+   +X(0,4,0,1,'horizontal="left" vertical="center" wrapText="1"')      // 8 libellé contrôle
+   +X(0,5,0,1,CEN)                                                     // 9 valeur
+   +X(165,5,0,1,CEN)                                                   // 10 #,##0
+   +X(166,5,0,1,CEN)                                                   // 11 0.0
+   +X(167,5,0,1,CEN)                                                   // 12 0.00%
+   +X(165,6,3,1,CEN)                                                   // 13 CA à remplir
+   +X(168,6,3,1,CEN)                                                   // 14 objectif à remplir
+   +X(169,6,3,1,CEN)                                                   // 15 taux à remplir
+   +X(0,7,4,1,'horizontal="center" vertical="center" wrapText="1"')    // 16 en-tête contrôle
+   +X(169,4,5,1,CEN)                                                   // 17 heures/jour
    +'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
   var enc=new TextEncoder(), F=function(nm,txt){ return {name:nm, data:enc.encode(txt)}; };
   return zipStore([
     F("[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'),
     F("_rels/.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'),
-    F("xl/workbook.xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Table 1" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Area" localSheetId="0">\'Table 1\'!$A$1:$R$'+(P.length+2)+'</definedName></definedNames></workbook>'),
+    F("xl/workbook.xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Table 1" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Area" localSheetId="0">\'Table 1\'!$A$1:$R$'+(P.length+2)+'</definedName></definedNames><calcPr calcId="0" fullCalcOnLoad="1"/></workbook>'),
     F("xl/_rels/workbook.xml.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'),
     F("xl/worksheets/sheet1.xml",sheet), F("xl/styles.xml",styles) ]);
 }
 document.getElementById("bCsv").onclick=function(){ try { var b=new Blob([buildXlsx()],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}), a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="Planning_Khouribga_"+wk+".xlsx"; document.body.appendChild(a); a.click(); a.remove(); toast("Fichier Excel téléchargé"); } catch(e){ toast("Téléchargement impossible ici"); } };
 document.getElementById("bCopy").onclick=function(){ var L=["Planning semaine du "+wkLabel(wk)];
-  for (var i=0;i<7;i++){ L.push(""); L.push(DN[i]+" "+dt(dIso(i)).getUTCDate()+" — MO "+f2(mo(i))+" %"); P.filter(function(p){return p.s[i];}).sort(function(a,b){return a.s[i][0]-b.s[i][0];}).forEach(function(p){ L.push("  "+p.d+" : "+hm(p.s[i][0])+" – "+hm(p.s[i][1])); }); }
+  for (var i=0;i<7;i++){ L.push(""); L.push(DN[i]+" "+dt(dIso(i)).getUTCDate()+" — MO "+f2(mo(i))+" %"); P.filter(function(p){return p.s[i];}).sort(function(a,b){return a.s[i][0]-b.s[i][0];}).forEach(function(p){ L.push("  "+p.d+" : "+hm(p.s[i][0])+" – "+hm(p.s[i][1])); }); var cgs=P.filter(function(p){ return isCg(p,i); }).map(function(p){ return p.d; }); if (cgs.length) L.push("  Congé : "+cgs.join(", ")); }
   var txt=L.join("\n"); try { navigator.clipboard.writeText(txt).then(function(){ toast("Semaine copiée"); }, function(){ toast("Copie impossible ici"); }); } catch(e){ toast("Copie impossible ici"); } };
 
 /* ---------- réalisé : CA et MO réelle, par jour ---------- */
